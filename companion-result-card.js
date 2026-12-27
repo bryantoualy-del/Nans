@@ -159,6 +159,7 @@
         rolls.length?'['+rolls.join(', ')+']':'',
         Number.isFinite(part.bonus)?'Bonus '+(part.bonus>=0?'+':'')+part.bonus:''
       ].filter(Boolean).join(' · '));
+      detailLine(entry,part.detail);
       body.appendChild(entry);
     }
     for(const heal of action.heals||[]){
