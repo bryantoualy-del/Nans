@@ -428,4 +428,11 @@ window.__CompanionBridge.adjustTurnDamage=delta=>{S.turnDamage=Math.max(0,(Numbe
 <link rel="stylesheet" href="companion-design-v1.css">
 <script src="nans-v2.js?v=ds-1.0-2"></script>
 <script src="./last-stand-visuals.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./companion-offline.js').catch(error => {
+    console.warn('Cache hors ligne RPG Connect indisponible', error);
+  });
+}
+</script>
 </body></html>
