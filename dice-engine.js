@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js';
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js').catch(()=>null);
 
 const theme=window.CompanionDiceTheme||{id:'companion',primary:'#6f588e',rim:'#b8a0de',secondary:'#a67b50',floor:'#15111b',surface:['#8267ab','#5b447e','#36284e','#20182e'],edge:'#ded0ec'};
 const SETTINGS_KEY='ccDiceSettingsV1:'+theme.id;
@@ -30,6 +30,7 @@ function ensureOverlay(){
 }
 
 function ensureThree(){
+  if(!THREE)return false;
   ensureOverlay();
   if(webglUnavailable)return false;
   if(renderer) return true;
@@ -165,7 +166,7 @@ function clearDice(){
   currentDice=[];
 }
 
-const preferredReadNormal=new THREE.Vector3(0,.18,1).normalize();
+const preferredReadNormal=THREE&&new THREE.Vector3(0,.18,1).normalize();
 
 function updateFaceLabelVisibility(group){
   if(!group?.userData?.labels) return;
