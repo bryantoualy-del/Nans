@@ -34,10 +34,10 @@
   placeNavigation();
   wide.addEventListener('change', placeNavigation);
 
-  decorate('[data-v3-tab=social]', 'ancestors');
-  decorate('[data-v3-tab=notes]', 'book');
-  decorate('nav.tabs [data-rpg-group-tab]', 'ancestors');
-  decorate('[data-opportunity]', 'target');
+  document.querySelector('[data-v3-tab=social]')?.insertAdjacentHTML('afterbegin', window.CompanionDesign.icon('nav.social'));
+  document.querySelector('[data-v3-tab=notes]')?.insertAdjacentHTML('afterbegin', window.CompanionDesign.icon('nav.journal'));
+  document.querySelector('nav.tabs [data-rpg-group-tab]')?.insertAdjacentHTML('afterbegin', window.CompanionDesign.icon('nav.group'));
+  document.querySelector('[data-opportunity]')?.insertAdjacentHTML('afterbegin', window.CompanionDesign.icon('ui.target'));
   decorate('#chargeOnlyBtn', 'sword');
   decorate('#chargeAxeBtn', 'axe');
   decorate('.charge-reset', 'bin');
@@ -48,16 +48,4 @@
     });
   }
 
-  const turnIcons = {
-    round: 'hourglass', action: 'swords', bonus: 'plus', reaction: 'bolt',
-    move: 'run', damage: 'impact', conc: 'eye', next: 'next'
-  };
-  document.addEventListener('DOMContentLoaded', () => {
-    for (const [slot, name] of Object.entries(turnIcons)) {
-      document.querySelector('.cc-turn-' + slot + ' .cc-turn-icon')?.replaceChildren(icon(name));
-    }
-    document.querySelectorAll('.cc-turn-rest .cc-turn-icon').forEach((node, index) => {
-      node.replaceChildren(icon(index === 0 ? 'hourglass' : 'moon'));
-    });
-  });
 })();

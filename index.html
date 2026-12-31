@@ -64,6 +64,7 @@ body.raging{background:radial-gradient(circle at 50% 10%,#e0351628,transparent 3
 </style>
 <script src="rpg-dialogs.js?v=4-lot1-dialogs"></script>
 <style>.attack-roll-choice{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px}.attack-roll-choice select{min-height:44px;max-width:140px}.attack-options>.attack-roll-choice{grid-column:1/-1}.hudbottom{flex-wrap:wrap;gap:6px}</style>
+<link rel="stylesheet" href="design-system/characteristics/v1.0.1/characteristics.css">
 </head>
 <body class="nans-v2">
 <div id="fx"></div><div id="rageAura" aria-hidden="true"></div><div id="ribbon" role="status" aria-live="polite"><div class="rt" id="rt"></div><div class="rb" id="rb"></div><div class="ribbon-actions" id="ribActions"></div><button id="ribbonClose" type="button" onclick="collapseRibbon()" aria-label="Réduire le résultat">×</button></div>
@@ -72,13 +73,15 @@ body.raging{background:radial-gradient(circle at 50% 10%,#e0351628,transparent 3
 <div id="nans-connect-slot" data-rpg-launch-host></div>
 <div class="top"><header class="head"><img class="nans-mark" src="assets/emblem-transparent.png?v=2" alt="Emblème de Nans"><div class="head-copy"><div class="sigil">COMPAGNIE CRÉOLE</div><h1>NANS</h1><div class="subtitle">Pointud · Humain · Barbare 11 · Berserker</div><div class="head-tags"><span>Volto-Fendoir</span><span>Rage</span><span>Cor d’Urngarak</span></div></div></header>
 <div class="grid stats">
- <div class="card stat hpstat"><span class="label"><svg class="nans-icon" aria-hidden="true" focusable="false"><use href="assets/nans-icons.svg#heart"></use></svg>PV</span><div class="hp-main-row"><input id="hpInput" type="number" min="0" max="137" value="137" onchange="setHp(this.value)" aria-label="PV actuels"><span class="small" id="healthMaxHp">/ 137</span></div><div class="hp-actions"><button onclick="headerDamage()">Dégâts</button><button onclick="heal()">Soins</button></div></div>
- <div class="card stat"><span class="label">PV temporaires</span><div class="hpedit"><button onclick="temp(-1)">−</button><input id="tempInput" aria-label="PV temporaires" type="number" min="0" value="0" onchange="setTemp(this.value)"><button onclick="temp(1)">+</button></div><span class="small" id="tempSourceVital">Aucune source</span></div><div class="card stat"><span class="label"><svg class="nans-icon" aria-hidden="true" focusable="false"><use href="assets/nans-icons.svg#shield"></use></svg>CA</span><span class="big" id="acText">18</span><span class="small" id="acSub">épée/bouclier</span></div>
- <div class="card stat"><span class="label"><svg class="nans-icon" aria-hidden="true" focusable="false"><use href="assets/nans-icons.svg#swords"></use></svg>Initiative</span><span class="big">+2</span><span class="small">avantage</span></div>
- <div class="card stat"><span class="label"><svg class="nans-icon" aria-hidden="true" focusable="false"><use href="assets/nans-icons.svg#boot"></use></svg>Vitesse</span><span class="big">12 m</span><span class="small">sans armure lourde</span></div>
+ <div class="card stat hpstat"><span class="label"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/statistics/hp.webp" alt="" aria-hidden="true">PV</span><div class="hp-main-row"><input id="hpInput" type="number" min="0" max="137" value="137" onchange="setHp(this.value)" aria-label="PV actuels"><span class="small" id="healthMaxHp">/ 137</span></div><div class="hp-actions"><button onclick="headerDamage()">Dégâts</button><button onclick="heal()">Soins</button></div></div>
+ <div class="card stat"><span class="label"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/statistics/hp.webp" alt="" aria-hidden="true">PV temporaires</span><div class="hpedit"><button onclick="temp(-1)">−</button><input id="tempInput" aria-label="PV temporaires" type="number" min="0" value="0" onchange="setTemp(this.value)"><button onclick="temp(1)">+</button></div><span class="small" id="tempSourceVital">Aucune source</span></div><div class="card stat"><span class="label"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/statistics/armor-class.webp" alt="" aria-hidden="true">CA</span><span class="big" id="acText">18</span><span class="small" id="acSub">épée/bouclier</span></div>
+ <div class="card stat"><span class="label"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/statistics/initiative.webp" alt="" aria-hidden="true">Initiative</span><span class="big">+2</span><span class="small">avantage</span></div>
+ <div class="card stat"><span class="label"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/statistics/speed.webp" alt="" aria-hidden="true">Vitesse</span><span class="big">12 m</span><span class="small">sans armure lourde</span></div>
+ <div class="card stat"><span class="label"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/statistics/proficiency.webp" alt="" aria-hidden="true">Maîtrise</span><span class="big">+4</span></div>
 </div>
-</div><nav class="tabs" aria-label="Navigation principale"><button class="tab active" data-tab="combat"><svg class="nans-icon" aria-hidden="true" focusable="false"><use href="assets/nans-icons.svg#swords"></use></svg>Combat</button></nav>
-<section class="panel active" id="combat"><details data-combat-saves><summary>JDS</summary><div role="group" aria-label="Jets de sauvegarde"><button type="button" data-combat-save="FOR">FOR</button><button type="button" data-combat-save="DEX">DEX</button><button type="button" data-combat-save="CON">CON</button><button type="button" data-combat-save="INT">INT</button><button type="button" data-combat-save="SAG">SAG</button><button type="button" data-combat-save="CHA">CHA</button></div></details><nav class="combat-tabs" aria-label="Sections de combat"><button class="active" data-combat-tab="attacks">Attaques</button><button data-combat-tab="resources">Ressources</button><button data-combat-tab="horn">Cor & pouvoirs</button><button data-combat-tab="defense">Contrôle / Défense</button></nav>
+<section class="rpg-ds-characteristics" id="combatCharacteristics" aria-label="Caractéristiques et jets de sauvegarde"><h2 class="rpg-ds-characteristics-heading">Caractéristiques</h2></section>
+</div><nav class="tabs" aria-label="Navigation principale"><button class="tab active" data-tab="combat"><img class="rpg-asset-icon" src="assets/icons/shared/v1.0.0/nav.combat.png" alt="" aria-hidden="true">Combat</button></nav>
+<section class="panel active" id="combat"><details data-combat-saves><summary>Effets des JDS</summary></details><nav class="combat-tabs" aria-label="Sections de combat"><button class="active" data-combat-tab="attacks">Attaques</button><button data-combat-tab="resources">Ressources</button><button data-combat-tab="horn">Cor & pouvoirs</button><button data-combat-tab="defense">Contrôle / Défense</button></nav>
  <section class="turnbar" id="turnbar" aria-label="Économie du tour">
   <div class="turnmark"><b>Tour <span id="turnNo">1</span></b><small>Round <span id="roundNo">1</span></small></div>
   <div id="ecoAction" class="eco"><b>Action</b><span>disponible</span></div>
@@ -86,9 +89,9 @@ body.raging{background:radial-gradient(circle at 50% 10%,#e0351628,transparent 3
   <div id="ecoReaction" class="eco"><b>Réaction</b><span>disponible</span></div>
   <button id="v3-movement" type="button">Mouvement · 12 m</button>
   <div class="damage-turn"><b id="turnDmg">0 dégâts</b><small>par Nans</small></div>
-  <button class="next" onclick="nextTurn()">Fin du tour ›</button>
-  <button class="restquick" onclick="requestRest('short')" title="Repos court">↻ Court</button>
-  <button class="restquick long" onclick="requestRest('long')" title="Repos long">☾ Long</button>
+  <button class="next" onclick="nextTurn()"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/actions/end-turn.webp" alt="" aria-hidden="true"> Fin du tour</button>
+  <button class="restquick" onclick="requestRest('short')" title="Repos court"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/actions/short-rest.webp" alt="" aria-hidden="true"> Court</button>
+  <button class="restquick long" onclick="requestRest('long')" title="Repos long"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/actions/long-rest.webp" alt="" aria-hidden="true"> Long</button>
 </section>
 <div class="combat-pane active" id="attacks">
 <section class="card attack-stage nans-frame" id="voltoSection"><h2 class="section-title"><svg class="nans-icon" aria-hidden="true" focusable="false"><use href="assets/nans-icons.svg#axe"></use></svg>Volto-Fendoir de Braveterre</h2>
@@ -153,7 +156,7 @@ function clearSavedState(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
 
 function escHtml(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function log(t,tone='info',title='Événement'){const e=$('log');const tm=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});if(e.querySelector('.log-empty'))e.innerHTML='';const div=document.createElement('div');div.className='log-entry '+tone;div.innerHTML='<div class="log-head"><span>T'+S.turn+' · '+escHtml(title)+'</span><span class="log-time">'+tm+'</span></div><div class="log-body">'+escHtml(t)+'</div>';e.prepend(div);saveState()}
-function logTurnSummary(){const action=S.eco.action?'utilisée':'disponible',bonus=S.eco.bonus?'utilisée':'disponible',reaction=S.eco.reaction?'utilisée':'disponible';log('💥 Dégâts infligés : '+(S.turnDamage||0)+'\n⚔ Action : '+action+' · attaques restantes '+S.attacksLeft+'/2\n✦ Bonus : '+bonus+'\n↯ Réaction : '+reaction,'turn','Fin du tour')}
+function logTurnSummary(){const action=S.eco.action?'utilisée':'disponible',bonus=S.eco.bonus?'utilisée':'disponible',reaction=S.eco.reaction?'utilisée':'disponible';log('Dégâts infligés : '+(S.turnDamage||0)+'\nAction : '+action+' · attaques restantes '+S.attacksLeft+'/2\nBonus : '+bonus+'\nRéaction : '+reaction,'turn','Fin du tour')}
 let ribTimer;function ribbonTone(t,b){const title=String(t||'').toLowerCase(),x=title+' '+String(b||'').toLowerCase();if(/dégâts reçus|pv perdus|pv perdu/.test(x))return'damage';if(/^soins reçus$/.test(title)||/pv soignés|pv récupérés|soins reçus/.test(x))return'heal';if(/déjà|aucun|aucune|indisponible|impossible|invalide|raté|échec|rien à annuler|annul/.test(x))return'neutral';return'info'}
 function applyRibbonTone(t,b){const r=$('ribbon');r.classList.remove('tone-neutral','tone-damage','tone-heal');const tone=ribbonTone(t,b);if(tone!=='info')r.classList.add('tone-'+tone)}
 function companionRestConfirm(kind,detail,apply){
@@ -176,7 +179,7 @@ dialog.companion-rest-confirm::backdrop{background:#030508dc;backdrop-filter:blu
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
   d.querySelector('.companion-rest-go').onclick=()=>{let fn=d._restApply;d._restApply=null;d.close();if(fn)fn()};
  }
- let isLong=kind==='long';d.querySelector('.companion-rest-symbol').textContent=isLong?'☾':'↻';d.querySelector('.companion-rest-question').textContent=isLong?'Effectuer un repos long ?':'Effectuer un repos court ?';d.querySelector('.companion-rest-detail').textContent=detail;d.querySelector('.companion-rest-go').textContent=isLong?'Confirmer le repos long':'Confirmer le repos court';d._restApply=apply;if(!d.open)d.showModal();
+ let isLong=kind==='long';d.querySelector('.companion-rest-symbol').innerHTML=window.CompanionDesign.icon(isLong?'actions.long-rest':'actions.short-rest');d.querySelector('.companion-rest-question').textContent=isLong?'Effectuer un repos long ?':'Effectuer un repos court ?';d.querySelector('.companion-rest-detail').textContent=detail;d.querySelector('.companion-rest-go').textContent=isLong?'Confirmer le repos long':'Confirmer le repos court';d._restApply=apply;if(!d.open)d.showModal();
 }
 function collapseRibbon(){if(S.pending)return;$('ribbon').classList.remove('show','question');$('resultBadge').hidden=!S.lastResult}
 function expandRibbon(){if(!S.lastResult||S.pending)return;const {title,detail}=S.lastResult;$('rt').textContent=title;$('rb').textContent=detail;applyRibbonTone(title,detail);$('ribbon').classList.remove('question');$('ribActions').classList.remove('show');$('ribbon').classList.add('show');$('resultBadge').hidden=true;clearTimeout(ribTimer);ribTimer=setTimeout(collapseRibbon,4800)}
@@ -395,12 +398,13 @@ window.__CompanionBridge.saveProfile=ability=>({modifier:window.COMPANION_V3?.so
 window.__CompanionBridge.adjustTurnDamage=delta=>{S.turnDamage=Math.max(0,(Number(S.turnDamage)||0)+delta);render()};
 </script>
 
-<script src="companion-v3.js?v=nans-fire-giant-25"></script><link rel="stylesheet" href="companion-feedback.css?v=audit1"><script src="companion-feedback.js?v=4-lot1-dialogs"></script>
+<script src="companion-v3.js?v=ds-1.0"></script><link rel="stylesheet" href="companion-feedback.css?v=audit1"><script src="companion-feedback.js?v=4-lot1-dialogs"></script>
 <script src="companion-api.js?v=5-table-free-1"></script>
 <script src="rpg-visual-types.js?v=2.3"></script>
-<script src="rpg-table-session.js?v=24-turns"></script><script src="rpg-resolution.js?v=5-table-free-1"></script><script src="rpg-connect-icon-registry.js?v=2.3"></script><script src="rpg-reactions.js?v=4-lot1-dialogs"></script><script src="rpg-concentration.js?v=20261014-lot4-final"></script><script src="rpg-player-saves.js?v=24-lot2-shared-blessing"></script>
+<script src="rpg-table-session.js?v=24-turns"></script><script src="rpg-resolution.js?v=5-table-free-1"></script><script src="rpg-connect-icon-registry.js?v=2.3"></script><script src="rpg-reactions.js?v=4-lot1-dialogs"></script><script src="rpg-concentration.js?v=20261014-lot4-final"></script><script src="rpg-player-saves.js?v=ds-1.0-effects-label"></script>
 <script src="rpg-turn-start.js?v=24-turns"></script><script src="rpg-correction-schema.js?v=4-lot3v2"></script><script src="rpg-corrections.js?v=v5-undo-revision-2"></script><script src="rpg-connect-client.js?v=nans-v2"></script><script src="rpg-multi-target.js?v=4-lot1-dialogs"></script><script>window.RPGMultiTargetUIConfig={"bindings":[{"selector":"button[onclick^=\"hornPower('crash'\"]","source":"Fracas de guerre"},{"selector":"#howlBtn","source":"Hurlement du Grand Saccageur"}]};</script><script src="rpg-effective-damage.js?v=4-lot1-dialogs"></script><script src="rpg-multi-target-ui.js?v=4-lot1-dialogs"></script><script src="social-dice.js?v=4-lot1-dialogs"></script><script type="module" src="dice-engine.js?v=4-lot1-dialogs"></script>
-<script src="companion-turnbar.js?v=24-turns"></script>
+<script src="companion-design-v1.js"></script>
+<script src="companion-turnbar.js?v=ds-1.0"></script>
 <script src="rpg-health.js?v=5-table-free-1"></script>
 <script src="rpg-horn-effects.js?v=4-lot1-dialogs"></script><script src="rpg-triggered-effects.js?v=4-lot1-dialogs"></script>
 <script src="mj-journal-model.js?v=4-lot1-dialogs"></script><script src="rpg-undo.js?v=v5-undo-revision-2"></script><script src="rpg-group.js?v=5-table-free-1"></script>
@@ -421,6 +425,7 @@ window.__CompanionBridge.adjustTurnDamage=delta=>{S.turnDamage=Math.max(0,(Numbe
 <script>window.CompanionResultFocusConfig={name:"NANS",sources:["#ribbon #rb"],labels:["#ribbon #rt"]};</script>
 <script src="companion-result-card.js?v=2.3"></script>
 <link rel="stylesheet" href="nans-v2.css?v=6-fire-giant-belt">
-<script src="nans-v2.js?v=2"></script>
+<link rel="stylesheet" href="companion-design-v1.css">
+<script src="nans-v2.js?v=ds-1.0-2"></script>
 <script src="./last-stand-visuals.js?v=1"></script>
 </body></html>

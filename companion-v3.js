@@ -135,7 +135,7 @@ if(undoAdapter){let bar=$('.turnbar');if(bar){let u=document.createElement('butt
  document.addEventListener('change',e=>{if(e.target.closest('#v3-root'))return;let before=snapshotTransaction();setTimeout(()=>{if(undoAdapter.pending())return;let after=snapshotTransaction();if(after!==before){lastTransaction=before;$('#v3-undo').disabled=false;}syncEconomy()},70)},true);
 }
 document.addEventListener('click',()=>setTimeout(syncEconomy,0));document.addEventListener('change',()=>setTimeout(syncEconomy,0));
-window.CompanionV3={key,exportAll,go,syncEconomy,undo:undoLastTransaction,snapshot:snapshotTransaction,restore:restoreTransaction,
+window.CompanionV3={key,exportAll,go,rollAbility:roll,syncEconomy,undo:undoLastTransaction,snapshot:snapshotTransaction,restore:restoreTransaction,
  getItems:()=>structuredClone(data.items),
  addItem:item=>{const i={id:crypto.randomUUID(),name:String(item?.name||'Objet').slice(0,160),category:item?.category==='equipment'?'equipment':'misc',qty:Math.min(9999,Math.max(0,Math.floor(Number(item?.qty??1)))),note:String(item?.note||'').slice(0,5000),image:'',active:false,attuned:false};const before=snapshotTransaction();data.items.push(i);persist();recordInventoryMutation(before);renderItems();return structuredClone(i)},
  updateItem:item=>{const i=data.items.find(x=>x.id===item?.id||x.name===item?.id);if(!i)throw Error('Objet inconnu');const before=snapshotTransaction();if(item.qty!==undefined)i.qty=Math.min(9999,Math.max(0,Math.floor(Number(item.qty))));if(item.note!==undefined)i.note=String(item.note).slice(0,5000);persist();recordInventoryMutation(before);renderItems();return structuredClone(i)},

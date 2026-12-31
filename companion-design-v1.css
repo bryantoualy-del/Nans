@@ -1,0 +1,32 @@
+.rpg-asset-icon {
+  display:inline-block;width:18px;height:18px;object-fit:contain;vertical-align:middle;flex:none;
+}
+#cc-turnbar-standard .cc-turn-icon { display:flex;align-items:center;justify-content:center;min-height:17px }
+.companion-rest-symbol .rpg-asset-icon { width:68px;height:68px }
+#combatCharacteristics {
+  --rpg-car-border:#6f604a;--rpg-car-surface:linear-gradient(145deg,#232329,#101217);
+  padding:5px;align-self:stretch;
+}
+#combatCharacteristics .rpg-ds-characteristics-heading { font:700 13px/1.2 system-ui,sans-serif;padding:1px 3px 3px }
+#combatCharacteristics .rpg-ds-characteristic > button { font:600 11px/1.05 system-ui,sans-serif;min-width:44px }
+#combatCharacteristics .rpg-ds-characteristic > button b { font-variant-numeric:tabular-nums;font-size:13px }
+#combatCharacteristics .rpg-ds-characteristic > button span { font-size:10px }
+@media (max-width:600px) {
+  #combatCharacteristics { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+body.nans-v2 #combatCharacteristics { --rpg-car-surface:var(--steel);--rpg-car-border:#957252;grid-column:1/-1 }
+body.nans-v2 .top .stats { grid-template-columns:1.45fr 1.55fr repeat(4,minmax(0,1fr)); }
+body.nans-v2 .stats .rpg-asset-icon { width:13px;height:13px }
+body.nans-v2 #cc-turnbar-standard .cc-turn-reaction { --slot:#E879F9 }
+.nans-v2 nav.tabs .rpg-asset-icon { margin-right:4px }
+@media(min-width:1100px) and (orientation:landscape) {
+  body.nans-v2 .top { grid-template-columns:minmax(205px,.8fr) minmax(420px,1.6fr) minmax(312px,1fr);gap:6px }
+  body.nans-v2 #combatCharacteristics { grid-column:3 }
+  body.nans-v2 .head .nans-mark { width:48px;height:48px }
+  body.nans-v2 .head .head-tags { flex-wrap:wrap }
+  body.nans-v2 .top .head { gap:6px }
+  body.nans-v2 .stats { align-content:center; }
+}
+@media(max-width:700px) {
+  body.nans-v2 .top .stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
