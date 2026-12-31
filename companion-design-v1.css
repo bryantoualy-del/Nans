@@ -40,9 +40,17 @@ body.nans-v2 #cc-turnbar-standard .cc-turn-reaction { --slot:#E879F9 }
 @media(min-width:1100px) and (min-height:700px) and (orientation:landscape) {
   body.nans-v2 .shell:has(>#combat.active):not(:has(>#rpgGroupView:not([hidden]),>#rpg-state-strip:not([hidden]))) {
     display:grid;
-    grid-template-rows:auto auto minmax(0,1fr);
+    grid-template-rows:auto auto auto minmax(0,1fr);
     height:calc(100dvh - 42px);
   }
   body.nans-v2 .shell:has(>#combat.active):not(:has(>#rpgGroupView:not([hidden]),>#rpg-state-strip:not([hidden]))) > #combat.active { min-height:0;overflow:auto;overscroll-behavior:contain }
-  body.nans-v2 .shell:has(>#combat.active):not(:has(>#rpgGroupView:not([hidden]),>#rpg-state-strip:not([hidden]))) > #combat.active #cc-turnbar-standard { top:0 }
+  body.nans-v2 .shell:has(>#combat.active):not(:has(>#rpgGroupView:not([hidden]),>#rpg-state-strip:not([hidden]))) > #cc-turnbar-standard { position:relative;top:auto;margin-bottom:4px }
+}
+
+@media(min-width:1024px) and (orientation:landscape) {
+  body.nans-v2 .nans-combat-navigation {
+    display:flex;align-items:center;gap:6px;margin-bottom:7px;
+  }
+  body.nans-v2 .nans-combat-navigation .combat-tabs { flex:1;margin:0 }
+  body.nans-v2 .nans-combat-navigation .rpg-combat-tools { flex:0 0 auto;width:auto;margin:0 }
 }

@@ -17,22 +17,13 @@
   }
 
   const combat = document.querySelector('#combat');
-  const navigation = document.querySelector('nav.tabs');
   const sections = combat.querySelector('.combat-tabs');
-  const group = navigation.querySelector('[data-rpg-group-tab]');
   const tools = combat.querySelector('.rpg-combat-tools');
-  const wide = window.matchMedia('(min-width: 1024px)');
-  function placeNavigation() {
-    if (wide.matches) {
-      navigation.insertBefore(sections, group);
-      if (tools) navigation.insertBefore(tools, group);
-    } else {
-      combat.prepend(sections);
-      if (tools) sections.before(tools);
-    }
-  }
-  placeNavigation();
-  wide.addEventListener('change', placeNavigation);
+  const contextRow = document.createElement('div');
+  contextRow.className = 'nans-combat-navigation';
+  sections.before(contextRow);
+  contextRow.append(sections);
+  if (tools) contextRow.append(tools);
 
   document.querySelector('[data-v3-tab=social]')?.insertAdjacentHTML('afterbegin', window.CompanionDesign.icon('nav.social'));
   document.querySelector('[data-v3-tab=notes]')?.insertAdjacentHTML('afterbegin', window.CompanionDesign.icon('nav.journal'));

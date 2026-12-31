@@ -2,7 +2,7 @@
 const scope = new URL(self.registration.scope);
 const index = new URL('index.html', scope);
 const cachePrefix = 'rpg-companion-shell:' + scope.pathname + ':';
-const cacheVersion = cachePrefix + 'ds-1.0.0';
+const cacheVersion = cachePrefix + 'ds-1.0-nav';
 
 function localAssets(text, origin, pattern) {
   return [...text.matchAll(pattern)].map(match => new URL(match[1], origin))

@@ -41,6 +41,12 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 25000 });
     await page.locator('#cc-turnbar-standard').waitFor();
+    if (name === 'iPad Air 5') {
+      assert(await page.evaluate(() => document.querySelector('#cc-turnbar-standard')
+        .nextElementSibling?.matches('nav.tabs')), 'main navigation follows the turn bar');
+      assert(await page.locator('#combat .nans-combat-navigation [data-combat-tab=horn]').isVisible(),
+        'Cor & pouvoirs stays directly accessible in Combat');
+    }
 
     const state = () => page.evaluate(() => window.__CompanionBridge.read());
     const visible = async selector => assert(await page.locator(selector).isVisible(), selector);

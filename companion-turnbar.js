@@ -41,7 +41,14 @@ function boot(){
  const short=cell('cc-turn-rest','actions.short-rest','Court','');
  const long=cell('cc-turn-rest','actions.long-rest','Long','');
  [round,action,bonus,reaction,move,damage,conc,next,local,short,long].forEach(x=>bar.appendChild(x));
- nativeBar.parentNode.insertBefore(bar,nativeBar);
+ const tablet = window.matchMedia('(min-width: 1024px) and (orientation: landscape)');
+ const nav = document.querySelector('nav.tabs');
+ const place = () => {
+  if (tablet.matches && nav) nav.before(bar);
+  else nativeBar.before(bar);
+ };
+ place();
+ tablet.addEventListener('change',place);
  document.body.classList.add('cc-turnbar-ready');
  try{
   const cs=getComputedStyle(nativeBar), sample=get(cfg.action)||nativeBar, ss=getComputedStyle(sample), ns=getComputedStyle(get(cfg.next)||sample);
