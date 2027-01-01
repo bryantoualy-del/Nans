@@ -46,10 +46,10 @@ try {
         .nextElementSibling?.matches('nav.tabs')), 'main navigation follows the turn bar');
       assert.equal(await page.locator('nav.tabs > [data-ds-section]').count(), 5);
       assert.equal(await page.locator('[data-combat-tab=horn]').isVisible(), false, 'Cor removed from Combat');
-      await page.locator('nav.tabs [data-ds-section=powers]').tap();
+      await page.locator('nav.tabs [data-ds-section=powers]').click();
       assert(await page.locator('[data-combat-tab=horn]').isVisible(), 'Cor accessible under Sorts & pouvoirs');
       assert.equal(await page.locator('[data-ds-section=powers]').getAttribute('aria-current'),'page');
-      await page.locator('nav.tabs [data-ds-section=combat]').tap();
+      await page.locator('nav.tabs [data-ds-section=combat]').click();
     }
 
     const state = () => page.evaluate(() => window.__CompanionBridge.read());
