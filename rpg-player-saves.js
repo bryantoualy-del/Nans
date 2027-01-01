@@ -31,7 +31,7 @@
  function updateEffectLabel() {
   if (!summary) return;
   const effects = [blessingActive() && 'Bénédiction', manualEffects.aura && 'Aura'].filter(Boolean);
-  summary.textContent = ['Effets des JDS', ...effects].join(' · ');
+  summary.textContent = ['Effets', ...effects].join(' · ');
  }
  let blessingToggle;
  function updateBlessing() {

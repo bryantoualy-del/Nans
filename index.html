@@ -66,7 +66,7 @@ body.raging{background:radial-gradient(circle at 50% 10%,#e0351628,transparent 3
 <style>.attack-roll-choice{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px}.attack-roll-choice select{min-height:44px;max-width:140px}.attack-options>.attack-roll-choice{grid-column:1/-1}.hudbottom{flex-wrap:wrap;gap:6px}</style>
 <link rel="stylesheet" href="design-system/characteristics/v1.0.1/characteristics.css">
 </head>
-<body class="nans-v2">
+<body class="nans-v2" data-ds-companion="nans">
 <div id="fx"></div><div id="rageAura" aria-hidden="true"></div><div id="ribbon" role="status" aria-live="polite"><div class="rt" id="rt"></div><div class="rb" id="rb"></div><div class="ribbon-actions" id="ribActions"></div><button id="ribbonClose" type="button" onclick="collapseRibbon()" aria-label="Réduire le résultat">×</button></div>
 <div id="hitModal" class="hit-modal" hidden><div class="hit-box"><div class="eyebrow" id="hitTitle">Jet d’attaque</div><div class="hit-roll" id="hitRoll">—</div><div class="hit-detail" id="hitDetail"></div><div class="hit-question">Est-ce que l’attaque touche ?</div><div class="hit-actions"><button id="hitNo" class="hit-no">Raté</button><button id="hitYes" class="hit-yes">Touché</button></div></div></div><button id="resultBadge" type="button" onclick="expandRibbon()" aria-label="Afficher le dernier résultat" hidden><span aria-hidden="true">◆</span><span class="badge-caption">Résultat</span></button>
 <div class="wrap"><div class="shell">
@@ -81,7 +81,7 @@ body.raging{background:radial-gradient(circle at 50% 10%,#e0351628,transparent 3
 </div>
 <section class="rpg-ds-characteristics" id="combatCharacteristics" aria-label="Caractéristiques et jets de sauvegarde"><h2 class="rpg-ds-characteristics-heading">Caractéristiques</h2></section>
 </div><nav class="tabs" aria-label="Navigation principale"><button class="tab active" data-tab="combat"><img class="rpg-asset-icon" src="assets/icons/shared/v1.0.0/nav.combat.png" alt="" aria-hidden="true">Combat</button></nav>
-<section class="panel active" id="combat"><details data-combat-saves><summary>Effets des JDS</summary></details><nav class="combat-tabs" aria-label="Sections de combat"><button class="active" data-combat-tab="attacks">Attaques</button><button data-combat-tab="resources">Ressources</button><button data-combat-tab="horn">Cor & pouvoirs</button><button data-combat-tab="defense">Contrôle / Défense</button></nav>
+<section class="panel active" id="combat"><details data-combat-saves><summary>Effets</summary></details><nav class="combat-tabs" aria-label="Sections de combat"><button class="active" data-combat-tab="attacks">Attaques</button><button data-combat-tab="resources">Ressources</button><button data-combat-tab="horn">Cor & pouvoirs</button><button data-combat-tab="defense">Contrôle / Défense</button></nav>
  <section class="turnbar" id="turnbar" aria-label="Économie du tour">
   <div class="turnmark"><b>Tour <span id="turnNo">1</span></b><small>Round <span id="roundNo">1</span></small></div>
   <div id="ecoAction" class="eco"><b>Action</b><span>disponible</span></div>
@@ -435,4 +435,5 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<link rel="stylesheet" href="navigation-v1.css?v=1.0.0"><style>:root{--ds-nav-surface:#28201b;--ds-nav-edge:#735339;--ds-nav-selected:#654023;--ds-nav-accent:#c29760;--ds-nav-ink:#fae8cd;}</style><script src="navigation-v1.js?v=1.0.0"></script>
 </body></html>
