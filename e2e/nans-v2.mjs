@@ -186,7 +186,7 @@ try {
     await click('nav.tabs [data-rpg-group-tab]');
     await visible('#rpgGroupView [data-edit-self]');
     await click('nav.tabs [data-tab=combat]');
-    await click('#nans-connect-slot .rpg-connect-launch');
+    await click('.rpg-connect > .rpg-connect-launch');
     await visible('.rpg-connect-panel');
     await click('[data-rpg-tab=mode]');
     await visible('[data-free-toggle]');
@@ -194,7 +194,7 @@ try {
     assert.equal(await page.evaluate(() => window.RPGResolution.free()), true);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.rpg-connect-panel').isVisible(), false);
-    await visible('#nans-connect-slot .rpg-connect-launch');
+    await visible('.rpg-connect > .rpg-connect-launch');
     const snapshot = await page.evaluate(() => ({
       id: window.CompanionAPI.getCharacter().id,
       connected: window.RPGConnect.getStatus().connected,

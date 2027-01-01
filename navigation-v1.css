@@ -6,6 +6,8 @@
     position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;
     padding:2px 0!important;margin:0 0 5px!important;border:0!important;
     background:none!important;box-shadow:none!important;flex:0 0 auto!important;
+    /* Keep fixed RPG overlays anchored to the viewport, not the navigation. */
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;
   }
   body nav.rpg-ds-nav > button[data-ds-section],
   body nav.rpg-ds-nav > .tab[data-network-link],
