@@ -44,8 +44,12 @@ try {
     if (name === 'iPad Air 5') {
       assert(await page.evaluate(() => document.querySelector('#cc-turnbar-standard')
         .nextElementSibling?.matches('nav.tabs')), 'main navigation follows the turn bar');
-      assert(await page.locator('#combat .nans-combat-navigation [data-combat-tab=horn]').isVisible(),
-        'Cor & pouvoirs stays directly accessible in Combat');
+      assert.equal(await page.locator('nav.tabs > [data-ds-section]').count(), 5);
+      assert.equal(await page.locator('[data-combat-tab=horn]').isVisible(), false, 'Cor removed from Combat');
+      await page.locator('nav.tabs [data-ds-section=powers]').tap();
+      assert(await page.locator('[data-combat-tab=horn]').isVisible(), 'Cor accessible under Sorts & pouvoirs');
+      assert.equal(await page.locator('[data-ds-section=powers]').getAttribute('aria-current'),'page');
+      await page.locator('nav.tabs [data-ds-section=combat]').tap();
     }
 
     const state = () => page.evaluate(() => window.__CompanionBridge.read());
@@ -57,7 +61,15 @@ try {
       if (typeof collapseRibbon === 'function') collapseRibbon();
     });
     const next = async () => { await result(); await click('.cc-turn-next'); };
-    const subtab = key => click('[data-combat-tab=' + key + ']');
+    const subtab = async key => {
+      const selector='[data-combat-tab=' + key + ']';
+      if(name==='iPad Air 5'){
+        const section=key==='horn'?'powers':'combat';
+        if(await page.locator('nav.tabs [data-ds-section='+section+']').getAttribute('aria-current')!=='page')
+          await click('nav.tabs [data-ds-section='+section+']');
+      }
+      await click(selector);
+    };
     const strike = async (selector = '#attackBtn', hit = true, die = '13') => {
       await result();
       if (die) await page.locator('#manualRoll').fill(die);
