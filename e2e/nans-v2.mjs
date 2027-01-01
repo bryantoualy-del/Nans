@@ -79,8 +79,10 @@ try {
     };
     const rest = async kind => {
       await result();
-      await click('.cc-turn-rest:' + (kind === 'short' ? 'nth-last-child(2)' : 'last-child'));
-      await click('.companion-rest-go');
+      await click('.cc-turn-rest:visible');
+      const menu=page.locator('#turn-command-dropdown');
+      await menu.getByRole('button',{name:kind==='short'?'Repos court':'Repos long',exact:true}).click();
+      await menu.getByRole('button',{name:kind==='short'?'Confirmer le repos court':'Confirmer le repos long'}).click();
       await result();
     };
 

@@ -24,3 +24,7 @@ jobs:
         env:
           E2E_BROWSER: ${{ matrix.browser }}
         run: node e2e/nans-v2.mjs
+      - name: Compact cockpit and voluntary saving throws
+        env:
+          E2E_BROWSER: ${{ matrix.browser }}
+        run: node e2e/compact-cockpit.mjs
