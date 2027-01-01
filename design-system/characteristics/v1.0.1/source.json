@@ -1,0 +1,178 @@
+{
+  "stylesheet": {
+    "repo": "bryantoualy-del/RPG-Connect",
+    "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+    "path": "design-system/characteristics/v1.0.1/characteristics.css",
+    "sha256": "5ac1b4a814470478648d66be3850b06d24833912a006fb42ad27fb11445389ef"
+  },
+  "icons": {
+    "action.concentration": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/action.concentration.png",
+      "sha256": "ff5050370a10f9c0ee20ed89798c570e59e2db63ea611945fae127c6caa2d5ee"
+    },
+    "action.economy.bonus": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/action.economy.bonus.png",
+      "sha256": "04927f524fd7e1d903c5959b89cf34dea89d39219d8bbb17e0223a1f4330d059"
+    },
+    "action.economy.main": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/action.economy.main.png",
+      "sha256": "93766ef2a50a99c38b6a49be139ea1923669ab0001edf36d2af016587865b941"
+    },
+    "action.economy.reaction": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/action.economy.reaction.png",
+      "sha256": "b74ff93622d28e50a6bcc3336357c1c34678f4241e73e23ba0702de8da86b5ca"
+    },
+    "actions.attack": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/actions/attack.webp",
+      "sha256": "e37e77bbf33527e1f446295ef199a4bbdf0651737dd1c571fca47a784c7cb2b7"
+    },
+    "actions.end-turn": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/actions/end-turn.webp",
+      "sha256": "970eeccb738a3f86d804c906e480e118ca57363150da03b0733b57ce7d63a709"
+    },
+    "actions.long-rest": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/actions/long-rest.webp",
+      "sha256": "1d85318b29fe1ee371ec2b6380b6673f9ca1c890a17c1c4e9645476836b7a24f"
+    },
+    "actions.short-rest": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/actions/short-rest.webp",
+      "sha256": "8603afa02f07afde3103ff41c067b3b72fb3505c6a7fd90873339783152f2b53"
+    },
+    "characteristics.charisma": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/characteristics/charisma.webp",
+      "sha256": "68f768c0e5fd9b2b458570d6d664c83448af216881f22da83e3d9bc8f7e1cde7"
+    },
+    "characteristics.constitution": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/characteristics/constitution.webp",
+      "sha256": "9e56ed5ac72652aa55108d1f9c1a0fabaec1cc189db483db5102947592eac34d"
+    },
+    "characteristics.dexterity": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/characteristics/dexterity.webp",
+      "sha256": "0f2f25cedabc7c3463f347ee298dfac9a0b9c402722038efebd96ab27aa80ab9"
+    },
+    "characteristics.intelligence": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/characteristics/intelligence.webp",
+      "sha256": "a8cb7a45adcace3623485b4505c8d72d9e3a4a191c9ebd8051ea98b343253128"
+    },
+    "characteristics.strength": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/characteristics/strength.webp",
+      "sha256": "2e20ead1b8a4a647ad8f6e1b87d50b32d47e20ec40d7e7edfc5c353fe5f12059"
+    },
+    "characteristics.wisdom": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/characteristics/wisdom.webp",
+      "sha256": "e563632ee43577a5bb87300462d982f9419536b91e74965c48b5ee1d3fce4f85"
+    },
+    "nav.combat": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/nav.combat.png",
+      "sha256": "d8b871c8f197d22c7f29edc22c0ae540446442cfdd1ec3b47073b4b2f41160bb"
+    },
+    "nav.group": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/nav.group.webp",
+      "sha256": "521f86069cf9cb68e12d0111ac954709c648ad383d0073fb9e780ee64ac03efd"
+    },
+    "nav.journal": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/nav.journal.webp",
+      "sha256": "4bf8dbedcb0fe3dc3c95248893afc77ed313dd97b9bf04d64ef44f2718889552"
+    },
+    "nav.social": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/nav.social.webp",
+      "sha256": "99206ea9c4128a05e1df67211b39a4f77b19b1b64b3337f0de6604d5f3e79d5f"
+    },
+    "statistics.armor-class": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/statistics/armor-class.webp",
+      "sha256": "7f3a08a90acd2229385effaef1c95265e45484b1c7df01fedea70e0e65f5b19f"
+    },
+    "statistics.hit-dice": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/statistics/hit-dice.webp",
+      "sha256": "480171f7978252ed794d462ecd6e3f36b8659a1e1ac0df45e2d73db2679e8000"
+    },
+    "statistics.hp": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/statistics/hp.webp",
+      "sha256": "e4cae5f1fb22ca3abf2f356b95acbcfb660f7a11e330423d13b1bf264f54ac34"
+    },
+    "statistics.initiative": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/statistics/initiative.webp",
+      "sha256": "f74bd0111801fbbb2c4f3ce956dcb53f080e571a81b9b947f944385a8ac4334b"
+    },
+    "statistics.proficiency": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/statistics/proficiency.webp",
+      "sha256": "bae7f73b55b760a9b77b2557ba838f5cc4180bc5e42a9909c3b58c4b17a44ebe"
+    },
+    "statistics.speed": {
+      "repo": "bryantoualy-del/RPG-Connect",
+      "commit": "6927fe219f41e51232dc365e4f0e7407fc2d9e72",
+      "path": "assets/icons/gold/v1.0.1/webp/statistics/speed.webp",
+      "sha256": "ed29c024a5977cd3fb104fc744e54e39a84fabb2e334c7159b70e3c1935f0694"
+    },
+    "ui.close": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/ui.close.webp",
+      "sha256": "12ea33e9e20cf58526119eb7e0d3bcb7efcb6df7d6e8c5da7deb0eb591a05c2c"
+    },
+    "ui.confirm": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/ui.confirm.webp",
+      "sha256": "2b77e60ad21a6d6281a798c0548eca6dc8f973b625dc03146825a298c7f4f0a3"
+    },
+    "ui.refresh": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/ui.refresh.webp",
+      "sha256": "0aa9d33485904da605005805ca329cee97cbd233cb69b0bc4a556b63e42eec4f"
+    },
+    "ui.target": {
+      "repo": "bryantoualy-del/Rufus",
+      "commit": "ed7b753a28d537decbfa7ffc12064e0658108531",
+      "path": "assets/icons/shared/v1.0.0/ui.target.webp",
+      "sha256": "325e9d0c6b6baa6b2dfac3595b54ee41d0c12920da6aecb2a1eccabe789ec584"
+    }
+  }
+}

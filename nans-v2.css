@@ -92,18 +92,11 @@ body.nans-v2 nav.tabs button.active,body.nans-v2 .combat-tabs button.active{
 }
 .nans-v2 nav.tabs button .nans-icon,.nans-v2 .rpg-combat-tools button .nans-icon{margin-right:5px}
 body.nans-v2 .combat-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 8px;padding:0;overflow:visible}
-body.nans-v2 nav.tabs .combat-tabs{
-  flex:1;min-width:0;margin:0 2px;padding:0 3px 0 10px;border-left:1px solid #674b34;
-  grid-template-columns:auto auto auto minmax(0,1fr);
-}
 body.nans-v2 .combat-tabs button{min-width:0}
 body.nans-v2 .rpg-combat-tools{margin:0 0 7px}
-body.nans-v2 nav.tabs .rpg-combat-tools{flex:0 0 auto;width:auto;margin:0}
 .nans-v2 #v3-root .v3-dock [data-rpg-group-tab]{font-size:11px}
 body.nans-v2 .rpg-combat-tools [data-opportunity]{background:var(--bronze);border-color:#b7864c}
-body.nans-v2:not(:has(#combat.active)) nav.tabs .combat-tabs,
-body.nans-v2:not(:has(#combat.active)) nav.tabs .rpg-combat-tools,
-body.nans-v2.rpg-group-visible nav.tabs .combat-tabs{visibility:hidden}
+
 
 .nans-v2 #nans-connect-slot{position:absolute;top:10px;right:clamp(10px,1.5vw,24px);z-index:110}
 .nans-v2 #nans-connect-slot .rpg-connect{position:static}

@@ -22,26 +22,33 @@ function statusFrom(el,fallback='Disponible'){
 }
 function cell(cls,icon,label,state=''){
  const b=document.createElement('button');b.type='button';b.className='cc-turn-cell '+cls;
- b.innerHTML='<span class="cc-turn-icon">'+icon+'</span><span class="cc-turn-label">'+label+'</span><span class="cc-turn-state">'+state+'</span>';return b;
+ b.innerHTML='<span class="cc-turn-icon">'+window.CompanionDesign.icon(icon)+'</span><span class="cc-turn-label">'+label+'</span><span class="cc-turn-state">'+state+'</span>';return b;
 }
 function boot(){
  const cfg=configs[id()];if(!cfg)return;
  const anchor=get(cfg.anchor);if(!anchor)return setTimeout(boot,250);
  const nativeBar=anchor.closest('#turnbar,.turnbar,.turn-economy,.hud')||anchor.parentElement;
  const bar=document.createElement('section');bar.id='cc-turnbar-standard';bar.setAttribute('aria-label','Économie du tour standardisée');
- const round=cell('cc-turn-round','◫','Tour 1','Round 1');
- const action=cell('cc-turn-action','⚔','Action','Disponible');
- const bonus=cell('cc-turn-bonus','✦','Bonus','Disponible');
- const reaction=cell('cc-turn-reaction','↯','Réaction','Disponible');
- const move=cell('cc-turn-move','↗','Mouvement','Disponible');
- const damage=cell('cc-turn-damage','💥','0 dégâts','ce tour');
- const conc=cell('cc-turn-conc','◐','Concentration','—');
- const next=cell('cc-turn-next','›','Suivant','');
- const local=cell('cc-turn-local','↻','Nouveau tour local','');local.hidden=true;
- const short=cell('cc-turn-rest','☕','Court','');
- const long=cell('cc-turn-rest','☾','Long','');
+ const round=cell('cc-turn-round','ui.refresh','Tour 1','Round 1');
+ const action=cell('cc-turn-action','action.economy.main','Action','Disponible');
+ const bonus=cell('cc-turn-bonus','action.economy.bonus','Bonus','Disponible');
+ const reaction=cell('cc-turn-reaction','action.economy.reaction','Réaction','Disponible');
+ const move=cell('cc-turn-move','statistics.speed','Mouvement','Disponible');
+ const damage=cell('cc-turn-damage','actions.attack','0 dégâts','ce tour');
+ const conc=cell('cc-turn-conc','action.concentration','Concentration','—');
+ const next=cell('cc-turn-next','actions.end-turn','Suivant','');
+ const local=cell('cc-turn-local','ui.refresh','Nouveau tour local','');local.hidden=true;
+ const short=cell('cc-turn-rest','actions.short-rest','Court','');
+ const long=cell('cc-turn-rest','actions.long-rest','Long','');
  [round,action,bonus,reaction,move,damage,conc,next,local,short,long].forEach(x=>bar.appendChild(x));
- nativeBar.parentNode.insertBefore(bar,nativeBar);
+ const tablet = window.matchMedia('(min-width: 1024px) and (orientation: landscape)');
+ const nav = document.querySelector('nav.tabs');
+ const place = () => {
+  if (tablet.matches && nav) nav.before(bar);
+  else nativeBar.before(bar);
+ };
+ place();
+ tablet.addEventListener('change',place);
  document.body.classList.add('cc-turnbar-ready');
  try{
   const cs=getComputedStyle(nativeBar), sample=get(cfg.action)||nativeBar, ss=getComputedStyle(sample), ns=getComputedStyle(get(cfg.next)||sample);

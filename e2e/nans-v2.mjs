@@ -41,6 +41,16 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 25000 });
     await page.locator('#cc-turnbar-standard').waitFor();
+    if (name === 'iPad Air 5') {
+      assert(await page.evaluate(() => document.querySelector('#cc-turnbar-standard')
+        .nextElementSibling?.matches('nav.tabs')), 'main navigation follows the turn bar');
+      assert.equal(await page.locator('nav.tabs > [data-ds-section]').count(), 5);
+      assert.equal(await page.locator('[data-combat-tab=horn]').isVisible(), false, 'Cor removed from Combat');
+      await page.locator('nav.tabs [data-ds-section=powers]').click();
+      assert(await page.locator('[data-combat-tab=horn]').isVisible(), 'Cor accessible under Sorts & pouvoirs');
+      assert.equal(await page.locator('[data-ds-section=powers]').getAttribute('aria-current'),'page');
+      await page.locator('nav.tabs [data-ds-section=combat]').click();
+    }
 
     const state = () => page.evaluate(() => window.__CompanionBridge.read());
     const visible = async selector => assert(await page.locator(selector).isVisible(), selector);
@@ -51,7 +61,15 @@ try {
       if (typeof collapseRibbon === 'function') collapseRibbon();
     });
     const next = async () => { await result(); await click('.cc-turn-next'); };
-    const subtab = key => click('[data-combat-tab=' + key + ']');
+    const subtab = async key => {
+      const selector='[data-combat-tab=' + key + ']';
+      if(name==='iPad Air 5'){
+        const section=key==='horn'?'powers':'combat';
+        if(await page.locator('nav.tabs [data-ds-section='+section+']').getAttribute('aria-current')!=='page')
+          await click('nav.tabs [data-ds-section='+section+']');
+      }
+      await click(selector);
+    };
     const strike = async (selector = '#attackBtn', hit = true, die = '13') => {
       await result();
       if (die) await page.locator('#manualRoll').fill(die);
@@ -61,8 +79,10 @@ try {
     };
     const rest = async kind => {
       await result();
-      await click('.cc-turn-rest:' + (kind === 'short' ? 'nth-last-child(2)' : 'last-child'));
-      await click('.companion-rest-go');
+      await click('.cc-turn-rest:visible');
+      const menu=page.locator('#turn-command-dropdown');
+      await menu.getByRole('button',{name:kind==='short'?'Repos court':'Repos long',exact:true}).click();
+      await menu.getByRole('button',{name:kind==='short'?'Confirmer le repos court':'Confirmer le repos long'}).click();
       await result();
     };
 
@@ -168,7 +188,7 @@ try {
     await click('nav.tabs [data-rpg-group-tab]');
     await visible('#rpgGroupView [data-edit-self]');
     await click('nav.tabs [data-tab=combat]');
-    await click('#nans-connect-slot .rpg-connect-launch');
+    await click('.rpg-connect > .rpg-connect-launch');
     await visible('.rpg-connect-panel');
     await click('[data-rpg-tab=mode]');
     await visible('[data-free-toggle]');
@@ -176,7 +196,7 @@ try {
     assert.equal(await page.evaluate(() => window.RPGResolution.free()), true);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.rpg-connect-panel').isVisible(), false);
-    await visible('#nans-connect-slot .rpg-connect-launch');
+    await visible('.rpg-connect > .rpg-connect-launch');
     const snapshot = await page.evaluate(() => ({
       id: window.CompanionAPI.getCharacter().id,
       connected: window.RPGConnect.getStatus().connected,
