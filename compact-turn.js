@@ -60,9 +60,79 @@ apply.onclick=()=>{
  }
  updateEffects();syncEffects();
 };
+
+// TC-02: bind UI-only selectors to existing controls/state, without changing resolution.
+function harmonizeTablet(bar){
+ const media=matchMedia('(min-width:1040px) and (orientation:landscape)');
+ const vitals=q(bridge.id==='kentaro'?'.kentaro-vitals':bridge.id==='nans'?'.top .stats':'.top .vitals');
+ const next=q('.cc-turn-next',bar), nextMarker=document.createComment('native next turn');
+ if(next)next.before(nextMarker);
+ const effectMarker=document.createComment('native effects');
+ if(effectButton)effectButton.before(effectMarker);
+ function layout(){
+  if(!vitals||!effectButton)return;
+  if(media.matches){
+   vitals.append(effectButton);effectButton.classList.add('cc-tablet-effects');
+   if(next)bar.append(next);
+  }else{
+   effectMarker.after(effectButton);effectButton.classList.remove('cc-tablet-effects');
+   if(next)nextMarker.after(next);
+  }
+  syncEffects();
+ }
+ media.addEventListener('change',layout);layout();
+ function installManual(group,field){
+  if(!group||!field||group.classList.contains('cc-tablet-roll'))return;
+  group.classList.add('cc-tablet-roll');const label=field.closest('label')||field;
+  label.classList.add('cc-manual-field');
+  const manual=el('button','cc-manual-disclosure');manual.type='button';manual.setAttribute('aria-label','Saisie manuelle du d20');manual.title='Saisie manuelle du d20';
+  manual.setAttribute('aria-expanded','false');
+  manual.onclick=()=>{const open=group.dataset.manualOpen!=='true';
+   // An entered value remains visible until consumed or explicitly cleared.
+   if(!open&&field.value.trim()){field.focus();return;}
+   group.dataset.manualOpen=String(open);manual.setAttribute('aria-expanded',String(open));if(open)field.focus();
+  };
+  label.before(manual);
+  for(const btn of group.querySelectorAll('button:not(.cc-manual-disclosure)')){
+   const sync=()=>btn.setAttribute('aria-pressed',String(btn.classList.contains('on')));
+   sync();new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['class']});
+  }
+ }
+ if(bridge.id==='kentaro')for(const group of document.querySelectorAll('[data-roll-group]'))installManual(group,q('[data-manual-roll]',group));
+ if(bridge.id==='brackmard')installManual(q('.preview-modes'),q('#manualRoll'));
+ if(bridge.id==='samoth'){
+  installManual(q('#attackControls'),q('#manual'));
+  installManual(q('.dragon-roll-modes'),q('#dragonManual'));
+ }
+ if(bridge.id==='nans'){
+  const select=q('#attackRollMode'),entry=q('.attack-roll-entry'),input=q('#manualRoll'),legacy=q('#rollToggle'),hint=q('#manualHint');
+  if(select&&entry&&input&&legacy){
+   const group=el('div','cc-nans-roll-modes');group.setAttribute('role','group');group.setAttribute('aria-label','Mode de jet');
+   const field=el('div','cc-manual-field');
+   entry.prepend(group);group.append(field);
+   for(const option of select.options){
+    const btn=el('button','toggle',option.textContent);btn.type='button';btn.dataset.rollChoice=option.value;
+    btn.onclick=()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));update()};
+    group.insertBefore(btn,field);
+   }
+   function update(){for(const b of group.querySelectorAll('[data-roll-choice]')){const active=b.dataset.rollChoice===select.value;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));}}
+   select.addEventListener('change',update);update();
+   function moveManual(){
+    if(media.matches){field.append(legacy,input.closest('label'),hint);group.classList.add('cc-tablet-roll');}
+    else{entry.append(legacy,input.closest('label'),hint);group.classList.remove('cc-tablet-roll');}
+   }
+   const manual=el('button','cc-manual-disclosure');manual.type='button';manual.setAttribute('aria-label','Saisie manuelle du d20');manual.title='Saisie manuelle du d20';manual.setAttribute('aria-expanded','false');
+   manual.onclick=()=>{const open=group.dataset.manualOpen!=='true';if(!open&&input.value.trim()){input.focus();return;}group.dataset.manualOpen=String(open);manual.setAttribute('aria-expanded',String(open));if(open)input.focus()};
+   field.before(manual);if(bridge.read().rollMode==='manual'){group.dataset.manualOpen='true';manual.setAttribute('aria-expanded','true');}media.addEventListener('change',moveManual);moveManual();
+  }
+ }
+}
+
 let effectButton=null;
 function syncEffects(){if(!effectButton)return;const s=api.getState();const count=(s.statuses||[]).length+(s.concentration?1:0)+[...effects.querySelectorAll('input')].filter(c=>c.checked).length;
- const label=q('.cc-turn-state',effectButton);const next=count?count+' actif'+(count>1?'s':''):'Aucun';if(label.textContent!==next)label.textContent=next;effectButton.classList.toggle('is-active',count>0)}
+ const label=q('.cc-turn-state',effectButton);const states=s.statuses||[];
+ const activeModifiers=[...effects.querySelectorAll('input:checked')].map(c=>c.closest('label')?.textContent.trim()).filter(Boolean);
+ const activeStates=[...new Set([...states,...activeModifiers])];const next=effectButton.classList.contains('cc-tablet-effects')?(activeStates.join(' · ')||'Aucun état actif'):(count?count+' actif'+(count>1?'s':''):'Aucun');if(label.textContent!==next)label.textContent=next;effectButton.classList.toggle('is-active',effectButton.classList.contains('cc-tablet-effects')?activeStates.length>0:count>0)}
 function showEffects(){updateEffects();dlg.showModal()}
 effects.addEventListener('change',syncEffects);window.addEventListener('rpg-table:context',()=>queueMicrotask(syncEffects));window.addEventListener('rpg-table:mode',()=>queueMicrotask(syncEffects));api.subscribe(syncEffects);
 dlg.addEventListener('close',()=>effectButton?.focus({preventScroll:true}));
@@ -88,6 +158,7 @@ function boot(){
  (q('.cc-turn-conc',bar)||q('.cc-turn-damage',bar)).after(effectButton);syncEffects();
  // Keep native opportunities accessible through the menu or Group quick actions, not a second toolbar button.
  document.body.classList.add('cc-compact-ready');
+ harmonizeTablet(bar);
  // Mobile has the native turn bar; keep an effects access point there.
  const mobile=el('button','cc-compact-mobile-effects','États et effets');mobile.type='button';mobile.onclick=showEffects;if(settings)settings.after(mobile);
 }
